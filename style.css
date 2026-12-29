@@ -1,0 +1,364 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  background:
+    radial-gradient(
+      36rem 36rem at 8% 6%,
+      rgba(56, 189, 248, 0.45),
+      transparent 70%
+    ),
+    radial-gradient(
+      34rem 34rem at 95% 38%,
+      rgba(139, 92, 246, 0.45),
+      transparent 70%
+    ),
+    radial-gradient(
+      30rem 30rem at 30% 100%,
+      rgba(29, 92, 255, 0.5),
+      transparent 70%
+    ),
+    #0b1638;
+  background-repeat: no-repeat;
+  color: #fff;
+  font-family: "Open Sans", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.tathagata-weather-app {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.tathagata-weather-title,
+.tathagata-weather-subtitle,
+.tathagata-weather-city,
+.tathagata-weather-temp {
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.tathagata-weather-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 6.5vw, 2rem);
+  text-align: center;
+}
+
+/* shared frosted glass look */
+.tathagata-weather-form,
+.tathagata-weather-current,
+.tathagata-weather-day {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.05)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 20px 40px -20px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.tathagata-weather-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+}
+
+.tathagata-weather-input,
+.tathagata-weather-button {
+  padding: 0.7rem 1.3rem;
+  font: inherit;
+  border: 0;
+  border-radius: 999px;
+}
+
+.tathagata-weather-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #fff;
+}
+.tathagata-weather-input::placeholder {
+  color: #d3ddf5;
+}
+
+.tathagata-weather-button {
+  background: #fff;
+  color: #0b1638;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tathagata-weather-button:hover {
+  background: #dbe7ff;
+}
+.tathagata-weather-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.tathagata-weather-input:focus-visible,
+.tathagata-weather-button:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+
+.tathagata-weather-status {
+  min-height: 1.5rem;
+  margin: 0.75rem 0;
+  color: #d3ddf5;
+  text-align: center;
+}
+.tathagata-weather-status.tathagata-weather-error {
+  color: #ffc2c2;
+}
+
+.tathagata-weather-current {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem 1rem;
+  padding: 2rem;
+  border-radius: 28px;
+}
+
+.tathagata-weather-details p {
+  margin: 0;
+}
+.tathagata-weather-city {
+  margin: 0;
+  font-size: 1.4rem;
+}
+.tathagata-weather-today {
+  font-size: 0.9rem;
+  color: #d3ddf5;
+}
+.tathagata-weather-temp {
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tathagata-weather-current .tathagata-weather-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.tathagata-weather-current .tathagata-weather-icon {
+  width: 10rem;
+  height: 10rem;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+}
+
+.tathagata-weather-stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  text-align: center;
+}
+
+.tathagata-weather-stat {
+  padding: 0.7rem 0.25rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+}
+
+.tathagata-weather-stat-name {
+  font-size: 0.8rem;
+  color: #d3ddf5;
+}
+.tathagata-weather-stat-value {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.tathagata-weather-subtitle {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.tathagata-weather-forecast {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tathagata-weather-day {
+  padding: 1rem 0.5rem;
+  border-radius: 20px;
+  text-align: center;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.tathagata-weather-day:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.tathagata-weather-day:first-child {
+  background: rgba(255, 255, 255, 0.22);
+}
+.tathagata-weather-day p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.tathagata-weather-day .tathagata-weather-date {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tathagata-weather-day .tathagata-weather-icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  margin: 0.4rem 0;
+}
+.tathagata-weather-day .tathagata-weather-range {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.tathagata-weather-credit {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: #d3ddf5;
+  text-align: center;
+}
+.tathagata-weather-credit a {
+  color: inherit;
+}
+
+/* on phones each forecast day becomes one row */
+@media (max-width: 560px) {
+  body {
+    padding-block: 1.75rem;
+  }
+  .tathagata-weather-current {
+    padding: 1.4rem;
+  }
+  .tathagata-weather-temp {
+    font-size: 3.4rem;
+  }
+  .tathagata-weather-current .tathagata-weather-icon {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+  .tathagata-weather-forecast {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .tathagata-weather-day {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    text-align: left;
+  }
+
+  .tathagata-weather-day .tathagata-weather-icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: 0;
+  }
+  .tathagata-weather-day .tathagata-weather-range {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tathagata-weather-day {
+    transition: none;
+  }
+  .tathagata-weather-day:hover {
+    transform: none;
+  }
+}
+
+/* search suggestions */
+.tathagata-weather-search {
+  position: relative;
+  z-index: 5;
+}
+
+.tathagata-weather-suggestions {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  left: 0;
+  max-height: 18rem;
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+  list-style: none;
+  background: rgba(17, 30, 68, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.6);
+}
+
+.tathagata-weather-suggestion {
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.tathagata-weather-suggestion:hover,
+.tathagata-weather-suggestion[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tathagata-weather-suggestion-name {
+  display: block;
+  font-weight: 600;
+}
+
+.tathagata-weather-suggestion-region {
+  display: block;
+  color: #d3ddf5;
+  font-size: 0.82rem;
+}
+
+.tathagata-weather-region {
+  color: #d3ddf5;
+}
+
+/* loading spinner in the suggestion box */
+.tathagata-weather-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.9rem;
+  color: #d3ddf5;
+}
+
+.tathagata-weather-loading::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #7cc4ff;
+  border-radius: 50%;
+  animation: tathagata-weather-spin 0.8s linear infinite;
+}
+
+@keyframes tathagata-weather-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
